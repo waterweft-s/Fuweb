@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="10" fill="#a8372a"/>
-  <rect x="7" y="7" width="50" height="50" rx="6" fill="none" stroke="#f5e9d7" stroke-opacity="0.55" stroke-width="1.5"/>
-  <text x="32" y="45" text-anchor="middle" font-size="36" font-weight="700"
-        font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',serif"
-        fill="#faf3e6">符</text>
-</svg>
