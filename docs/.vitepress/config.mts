@@ -1,8 +1,62 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { defineConfig } from 'vitepress'
 
 // 部署到 GitHub Pages 项目页时，由 workflow 注入 VITEPRESS_BASE=/仓库名/
 // 本地开发默认使用根路径
 const base = process.env.VITEPRESS_BASE || '/'
+
+const docsDir = path.resolve(process.cwd(), 'docs')
+
+/** 栏目配置：目录名 + 导航栏文字 + 侧边栏分组标题（导航顺序与此一致） */
+const sections = [
+  { dir: 'origin', nav: '源流', sidebar: '符氏源流' },
+  { dir: 'genealogy', nav: '世系字辈', sidebar: '世系字辈' },
+  { dir: 'figures', nav: '人物', sidebar: '符氏人物' },
+  { dir: 'culture', nav: '家族文化', sidebar: '家族文化' },
+  { dir: 'news', nav: '动态', sidebar: '动态公告' },
+]
+
+/** 读取页面标题：frontmatter title > 首个 # 标题 > 文件名 */
+function readTitle(file: string, fallback: string): string {
+  const raw = fs.readFileSync(file, 'utf-8')
+  const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (fm) {
+    const m = fm[1].match(/^title:\s*(.+?)\s*$/m)
+    if (m) return m[1].replace(/^['"]|['"]$/g, '')
+  }
+  const h1 = raw.match(/^#\s+(.+?)\s*$/m)
+  if (h1) return h1[1]
+  return fallback
+}
+
+/**
+ * 根据 docs/<栏目>/*.md 自动生成侧边栏：
+ * 在栏目目录下新建 .md 文件后无需改配置，自动出现在侧边栏（index.md 排最前）
+ */
+function buildSidebar(): Record<string, any> {
+  const sidebar: Record<string, any> = {}
+  for (const { dir, sidebar: groupText } of sections) {
+    const abs = path.join(docsDir, dir)
+    if (!fs.existsSync(abs)) continue
+    const files = fs
+      .readdirSync(abs)
+      .filter((f) => f.endsWith('.md'))
+      .sort((a, b) =>
+        a === 'index.md' ? -1 : b === 'index.md' ? 1 : a.localeCompare(b, 'zh')
+      )
+    sidebar[`/${dir}/`] = [
+      {
+        text: groupText,
+        items: files.map((f) => ({
+          text: readTitle(path.join(abs, f), f.replace(/\.md$/, '')),
+          link: f === 'index.md' ? `/${dir}/` : `/${dir}/${f.replace(/\.md$/, '')}`,
+        })),
+      },
+    ]
+  }
+  return sidebar
+}
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -23,46 +77,11 @@ export default defineConfig({
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '源流', link: '/origin/' },
-      { text: '世系字辈', link: '/genealogy/' },
-      { text: '人物', link: '/figures/' },
-      { text: '家族文化', link: '/culture/' },
-      { text: '动态', link: '/news/' },
+      ...sections.map(({ dir, nav }) => ({ text: nav, link: `/${dir}/` })),
       { text: '关于', link: '/about' },
     ],
 
-    sidebar: {
-      '/origin/': [
-        {
-          text: '符氏源流',
-          items: [{ text: '源流概述', link: '/origin/' }],
-        },
-      ],
-      '/genealogy/': [
-        {
-          text: '世系字辈',
-          items: [{ text: '世系与字辈', link: '/genealogy/' }],
-        },
-      ],
-      '/figures/': [
-        {
-          text: '符氏人物',
-          items: [{ text: '人物名录', link: '/figures/' }],
-        },
-      ],
-      '/culture/': [
-        {
-          text: '家族文化',
-          items: [{ text: '文化概览', link: '/culture/' }],
-        },
-      ],
-      '/news/': [
-        {
-          text: '动态公告',
-          items: [{ text: '最新动态', link: '/news/' }],
-        },
-      ],
-    },
+    sidebar: buildSidebar(),
 
     outline: {
       level: [2, 3],
