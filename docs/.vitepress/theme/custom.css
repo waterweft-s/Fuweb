@@ -1,0 +1,44 @@
+/**
+ * 自定义样式：朱砂红品牌色 + 首页点缀
+ * 颜色通过 VitePress 语义变量覆盖，浅色 / 深色自动适配
+ */
+
+:root {
+  --vp-c-brand-1: #a8372a;
+  --vp-c-brand-2: #c14a3a;
+  --vp-c-brand-3: #8f2b20;
+  --vp-c-brand-soft: rgba(168, 55, 42, 0.14);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #a8372a 20%, #c9853e 90%);
+}
+
+.dark {
+  --vp-c-brand-1: #e27a66;
+  --vp-c-brand-2: #ee9483;
+  --vp-c-brand-3: #c85a48;
+  --vp-c-brand-soft: rgba(226, 122, 102, 0.16);
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #e27a66 20%, #e0b06a 90%);
+}
+
+/* 首页主标题：衬线字体，更贴近谱牒气质 */
+.VPHero .name .clip {
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif;
+  letter-spacing: 0.08em;
+}
+
+/* 首页顶部一层很淡的朱砂晕染 */
+.VPHome .VPHero {
+  background: radial-gradient(
+    ellipse 70% 45% at 50% 0%,
+    var(--vp-c-brand-soft),
+    transparent 70%
+  );
+}
+
+/* 首页 feature 标题同步用衬线字体 */
+.VPFeature .title {
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif;
+  letter-spacing: 0.04em;
+}
