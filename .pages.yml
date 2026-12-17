@@ -1,0 +1,64 @@
+# Pages CMS 配置：https://pagescms.org
+# 家人通过邮箱受邀成为协作者后，在网页上编辑以下栏目，保存即提交到 main 并自动部署
+
+media:
+  - name: images
+    label: 图片
+    input: docs/public/images
+    output: /images
+    categories: [image]
+    rename: safe
+    maxsize: 5MB
+  - name: files
+    label: 文件（族谱、PDF 等）
+    input: docs/public/files
+    output: /files
+    categories: [document, spreadsheet]
+    rename: safe
+    maxsize: 20MB
+
+content:
+  - name: origin
+    label: 源流
+    type: collection
+    path: docs/origin
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: body, label: 正文, type: rich-text }
+
+  - name: genealogy
+    label: 世系字辈
+    type: collection
+    path: docs/genealogy
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: body, label: 正文, type: rich-text }
+
+  - name: figures
+    label: 人物
+    type: collection
+    path: docs/figures
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: body, label: 正文, type: rich-text }
+
+  - name: culture
+    label: 家族文化
+    type: collection
+    path: docs/culture
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: body, label: 正文, type: rich-text }
+
+  - name: news
+    label: 动态公告
+    type: collection
+    path: docs/news
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: body, label: 正文, type: rich-text }

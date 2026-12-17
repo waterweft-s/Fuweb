@@ -43,3 +43,18 @@ Fuweb/
 - 推送到 `main` 即自动构建并发布到 <https://waterweft-s.github.io/Fuweb/>。
 - 首次部署如未自动启用 Pages：仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，再手动重跑一次 workflow。
 - `base` 由 workflow 按仓库名自动设置为 `/Fuweb/`；使用自定义域名时，把 `deploy.yml` 里的 `VITEPRESS_BASE` 改为 `/`。
+
+## 家人补充内容（Pages CMS）
+
+家人不需要 GitHub 账号，用浏览器在网页上编辑栏目、上传图片和文件：
+
+1. 管理员（您）：打开 <https://app.pagescms.org> → 用 GitHub 登录 → 添加项目并选择 `waterweft-s/Fuweb`；提示安装 GitHub App 时，只授权这一个仓库。
+2. 在项目里打开 **Collaborators** → 输入家人邮箱发送邀请。
+3. 家人：打开邀请邮件里的链接 → 用**收到邀请的邮箱**登录（不要点 GitHub 登录）→ 即可看到「源流 / 世系字辈 / 人物 / 家族文化 / 动态公告」五个栏目，新建条目、写正文、拖拽上传图片，保存后自动发布。
+4. 上传的图片保存在 `docs/public/images/`（正文里引用 `/images/xxx.jpg`），文件保存在 `docs/public/files/`（引用 `/files/xxx.pdf`）。
+
+注意：
+
+- 免费版保存即上线，没有审核环节；误操作可在 GitHub 的提交历史里恢复。
+- 新页面会自动出现在侧边栏；首页和导航不会自动变化（需要的话改 `docs/index.md` 与 `config.mts`）。
+- 配置文件是仓库根目录的 `.pages.yml`，栏目、字段、上传限制都在这里改。
